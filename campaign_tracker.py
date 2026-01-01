@@ -3,10 +3,8 @@ import tkinter as tk
 from tkinter import messagebox
 import matplotlib.pyplot as plt
 
-# Load data
 df = pd.read_csv("campaign_data.csv")
 
-# Calculate metrics
 df["CTR (%)"] = (df["Clicks"] / df["Impressions"]) * 100
 df["Engagement Rate (%)"] = (
     (df["Likes"] + df["Shares"] + df["Comments"]) / df["Impressions"]
@@ -67,3 +65,4 @@ roi_btn = tk.Button(btn_frame, text="View ROI Chart", command=plot_roi)
 roi_btn.grid(row=0, column=2, padx=10)
 
 root.mainloop()
+
